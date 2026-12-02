@@ -1,0 +1,177 @@
+      .popover::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        right: 6px; /* Align arrow with icon */
+        left: auto;
+        margin-left: 0;
+        border-width: 6px;
+        border-style: solid;
+        border-color: #1e293b transparent transparent transparent;
+      }
+
+      /* Log Area */
+      .log-wrapper {
+        flex: 1; /* Fill remaining space */
+        min-height: 100px;
+        background: #1e293b; /* Slate 800 */
+        border-radius: var(--radius);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        box-shadow: var(--shadow);
+      }
+
+      /* Responsive Button Icons */
+      .btn-icon {
+        display: none;
+        margin-right: 6px;
+      }
+      @media (min-width: 600px) {
+        .btn-icon {
+          display: inline;
+        }
+      }
+
+      .log-header {
+        padding: 8px 12px;
+        background: #0f172a; /* Slate 900 */
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .log-content {
+        flex: 1;
+        padding: 12px;
+        overflow-y: auto;
+        font-family: "JetBrains Mono", "Menlo", "Monaco", monospace;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #cbd5e1;
+      }
+
+      .log-entry {
+        margin-bottom: 6px;
+        word-break: break-all;
+        animation: fadeIn 0.2s ease-out;
+      }
+      .log-time {
+        color: #64748b;
+        margin-right: 8px;
+        user-select: none;
+      }
+      .log-msg {
+        color: #e2e8f0;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+      }
+      .log-content::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+
+      .icon-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 6px;
+        border-radius: 6px;
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+      }
+
+      .icon-btn:hover {
+        color: var(--text);
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      .icon-btn:active {
+        transform: scale(0.92);
+      }
+
+      .icon-btn:active svg {
+        transform: rotate(180deg);
+      }
+
+      .icon-btn svg {
+        transition: transform 0.3s ease;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .func-btn-group {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        flex: 1;
+        justify-content: flex-start;
+        margin-top: -4px;
+      }
+
+      .func-btn {
+        background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+        border: none;
+        border-radius: 6px;
+        padding: 6px 12px 5px 12px;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: "JetBrains Mono", "Menlo", "Monaco", monospace;
+        color: #475569;
+        cursor: pointer;
+        box-shadow:
+          0 1px 0 0 #fff inset,
+          0 -1px 0 0 #cbd5e1 inset,
+          0 2px 0 0 #94a3b8;
+        transition: all 0.1s ease;
+        min-width: auto;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      .func-btn:hover {
+        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        color: #334155;
+      }
+
+      .func-btn:active {
+        background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+        box-shadow:
+          0 1px 0 0 #e2e8f0 inset,
+          0 -1px 0 0 #94a3b8 inset,
+          0 1px 0 0 #94a3b8;
+        transform: translateY(1px);
+      }

@@ -82,6 +82,13 @@ class ServerSplitTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("no-store", response.headers["Cache-Control"])
         response.close()
+        for name in ("style1.css", "style2.css", "style3.css",
+                     "app1.js", "app2.js", "app3.js", "app4.js"):
+            asset = client.get("/frontend/" + name)
+            self.assertEqual(asset.status_code, 200)
+            self.assertIn("no-store", asset.headers["Cache-Control"])
+            asset.close()
+        self.assertEqual(client.get("/frontend/unknown.js").status_code, 404)
         self.assertEqual(client.post("/send", json={"string": "test"}).status_code, 401)
 
     def test_real_service_lifecycle_and_websocket(self):

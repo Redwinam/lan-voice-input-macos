@@ -24,6 +24,10 @@
 *   Python 3.8+ (建议 3.10+)
 *   macOS (本项目针对 macOS 进行了重构适配)
 
+macOS 剪贴板上屏需要安装 `requirements.txt` 中的 PyObjC；备份失败时会中止注入，避免覆盖原剪贴板。Windows 使用系统键盘注入；其他平台暂不支持安全的剪贴板上屏。
+
+新版网页会为每条消息附加客户端标识和递增序列号，服务端会丢弃同一客户端重放或乱序的消息。为兼容旧客户端，未携带序列号的已鉴权请求仍可使用，但不具备这项重放保护。
+
 ### 1. 克隆项目
 ```bash
 git clone https://github.com/Redwinam/lan-voice-input-macos.git

@@ -10,6 +10,7 @@ fi
 "$PYTHON_BIN" -m PyInstaller server.py \
   --name "LAN Voice Input" --windowed --icon icon.icns \
   --add-data "index.html:." --add-data "icon.icns:." --add-data "icon.png:." \
+  --add-data "frontend:frontend" \
   --codesign-identity "$SIGNING_IDENTITY" --clean --noconfirm
 codesign --verify --deep --strict "dist/LAN Voice Input.app"
 echo "已构建并使用固定开发身份签名：dist/LAN Voice Input.app"

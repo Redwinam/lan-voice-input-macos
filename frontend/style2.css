@@ -1,0 +1,180 @@
+      textarea {
+        width: 100%;
+        height: 100%;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        background: #f8fafc;
+        padding: 16px;
+        font-size: 18px;
+        line-height: 1.6;
+        resize: none;
+        outline: none;
+        transition: all 0.2s;
+        color: var(--text);
+        font-family: inherit;
+      }
+
+      textarea:focus {
+        background: var(--surface);
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+      }
+
+      textarea::placeholder {
+        color: #94a3b8;
+      }
+
+      /* Vertical Button Stack */
+      .btn-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 90px; /* Fixed width for buttons */
+      }
+
+      .btn {
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1; /* Distribute height equally */
+        padding: 0;
+      }
+
+      .btn:active {
+        transform: scale(0.96);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        color: white;
+        box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+      }
+
+      .btn-secondary {
+        background: white;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        background: #f8fafc;
+      }
+
+      /* Mode Toggle Area (Bottom) */
+      .mode-toggle-area {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .toggle-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex: 0 0 auto;
+        justify-content: flex-end;
+      }
+
+      .toggle-switch-label {
+        position: relative;
+        display: inline-block;
+        width: 42px;
+        height: 20px;
+      }
+
+      .toggle-switch-label input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #cbd5e1;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 14px;
+        width: 14px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      input:checked + .slider {
+        background-color: var(--warning); /* Use warning color for Command Mode to differentiate */
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(22px);
+      }
+
+      .mode-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .help-icon {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #e2e8f0;
+        color: #64748b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: help;
+        position: relative;
+      }
+
+      .popover {
+        position: absolute;
+        bottom: 30px;
+        right: 0; /* Align right */
+        left: auto;
+        transform: none;
+        width: 240px;
+        padding: 12px;
+        background: #1e293b;
+        color: white;
+        font-size: 12px;
+        border-radius: 8px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.2s;
+        z-index: 10;
+        text-align: left; /* Left align text */
+        line-height: 1.4;
+      }
+
+      .help-icon:hover .popover,
+      .help-icon:active .popover,
+      .help-icon.active .popover {
+        opacity: 1;
+        visibility: visible;
+        bottom: 36px;
+      }
+
