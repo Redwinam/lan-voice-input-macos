@@ -745,6 +745,13 @@
         helpIcon.classList.remove("active");
       });
 
+      const fragmentToken = new URLSearchParams(location.hash.slice(1)).get("token");
+      if (fragmentToken) {
+        sessionStorage.setItem("lanvi_token", fragmentToken);
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      const sessionToken = sessionStorage.getItem("lanvi_token") || "";
+
       function getWSFromQuery() {
         const url = new URL(location.href);
         return url.searchParams.get("ws");
@@ -1022,12 +1029,12 @@
         lastSentMsg = dedupKey;
         lastSentTime = now;
 
-        const payload = { type, string: text };
+        const payload = { type, string: text, token: sessionToken };
         if (useHttp) {
           try {
             const res = await fetch("/send", {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sessionToken },
               body: JSON.stringify(payload),
               cache: "no-store",
             });

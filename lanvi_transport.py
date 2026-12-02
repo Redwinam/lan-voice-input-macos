@@ -5,6 +5,8 @@ import threading
 from flask import Flask, jsonify, request, send_file
 from websockets.exceptions import ConnectionClosedOK, ConnectionClosedError, ConnectionClosed
 import websockets
+from lanvi_auth import SessionAuth
+from lanvi_frontend import register_frontend
 
 
 class ClientCounter:
@@ -27,22 +29,19 @@ class ClientCounter:
             return self.count
 
 
-def create_http_app(resource_path, get_ports, get_qr_url, input_service):
+def create_http_app(resource_path, get_ports, get_qr_url, input_service, auth=None):
     app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = 1_000_000
+    auth = auth or SessionAuth()
 
-    @app.route("/")
-    def index():
-        path = resource_path("index.html")
-        response = send_file(path)
-        response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-        response.headers["Pragma"] = "no-cache"
-        response.headers["Expires"] = "0"
-        return response
+    register_frontend(app, resource_path)
 
     @app.route("/config")
     def config():
         http_port, ws_port = get_ports()
-        return jsonify({"ws_port": ws_port, "http_port": http_port, "url": get_qr_url()})
+        url = get_qr_url()
+        return jsonify({"ws_port": ws_port, "http_port": http_port,
+                        "url": url.split("#", 1)[0] if url else url})
 
     @app.route("/health")
     def health():
@@ -51,6 +50,8 @@ def create_http_app(resource_path, get_ports, get_qr_url, input_service):
 
     @app.route("/send", methods=["POST"])
     def send_http():
+        if not auth.accepts(request.headers.get("Authorization", "").removeprefix("Bearer ")):
+            return jsonify({"ok": False, "message": "unauthorized"}), 401
         data = request.get_json(silent=True)
         if not isinstance(data, dict):
             data = {}
@@ -78,17 +79,27 @@ def create_http_app(resource_path, get_ports, get_qr_url, input_service):
     return app
 
 
-def make_ws_handler(input_service, notify, get_ports, client_counter):
+def make_ws_handler(input_service, notify, get_ports, client_counter, auth=None):
+    auth = auth or SessionAuth()
     async def ws_handler(websocket):
         c = client_counter.inc()
         http_port, ws_port = get_ports()
         notify("手机已连接", f"连接数：{c}（HTTP:{http_port} WS:{ws_port}）")
         try:
             async for msg in websocket:
+                if not isinstance(msg, str):
+                    await websocket.close(code=1003, reason="text messages only")
+                    break
                 msg = msg.strip()
                 if not msg:
                     continue
-                print("收到：", msg)
+                try:
+                    payload = json.loads(msg)
+                except (ValueError, TypeError):
+                    payload = None
+                if not isinstance(payload, dict) or not auth.accepts(payload.get("token")):
+                    await websocket.close(code=1008, reason="unauthorized")
+                    break
                 msg_type = "text"
                 content = msg
                 if msg.startswith("{"):

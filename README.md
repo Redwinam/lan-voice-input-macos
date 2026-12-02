@@ -48,6 +48,8 @@ python server.py
 
 启动成功后，会通过系统通知显示连接 URL。你也可以在右上角菜单栏图标中复制 URL 或显示二维码。
 
+连接地址包含本次服务的访问令牌，请只分享给可信设备；服务停止或重新启动后需要重新扫码或复制地址。手动输入不含令牌的地址不能发送文本或执行命令。局域网 HTTP 和 WebSocket 未加密，请勿在不可信网络使用。
+
 ## 📦 打包成 macOS 菜单栏常驻应用（.app）
 
 ### 1. 安装打包工具
@@ -58,17 +60,12 @@ python3 -m pip install pyinstaller
 ### 2. 生成 .app
 在项目根目录执行：
 ```bash
-source venv/bin/activate
-python -m PyInstaller server.py \
-  --name "LAN Voice Input" \
-  --windowed \
-  --icon icon.icns \
-  --add-data "index.html:." \
-  --add-data "icon.icns:." \
-  --add-data "icon.png:." \
-  --clean \
-  --noconfirm
+bash scripts/build-app.sh
 ```
+
+默认使用钥匙串中的固定 Apple Development 身份；可用 `CODE_SIGN_IDENTITY` 指定证书全名或 SHA-1。证书不可用时停止，不回退到 ad-hoc。由旧临时签名切换后首次需重新授权，后续保持同一身份可保留授权。
+
+macOS 安装版设置写入 `~/Library/Application Support/言传/config.json`，旧包内配置和 `~/LanVI_config.json` 仅作为只读迁移来源并保留原件，避免保存设置破坏签名。
 
 ### 3. 运行
 产物在：
